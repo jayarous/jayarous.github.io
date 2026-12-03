@@ -76,8 +76,9 @@
   var form = document.getElementById("contact-form");
   if (!form) return;
   var status = document.getElementById("form-status");
-  // Paste a form service address (for example from formspree.io) into the
-  // form's data-endpoint attribute in index.html to deliver messages directly.
+  // The form's data-endpoint attribute in index.html is the address of the
+  // Google Apps Script web app that emails each message. With no address, the
+  // form falls back to opening the visitor's email app.
   var endpoint = form.getAttribute("data-endpoint") || "";
   var emailLink = document.getElementById("link-email");
   var email = emailLink ? emailLink.getAttribute("href").replace(/^mailto:/, "") : "";
@@ -114,13 +115,18 @@
       var button = form.querySelector("button[type=submit]");
       button.disabled = true;
       setStatus("Sending message…");
+      // No custom headers: a plain form post needs no preflight request, which
+      // the Google Apps Script address that receives it does not answer.
       fetch(endpoint, {
         method: "POST",
-        headers: { Accept: "application/json" },
         body: data
       })
         .then(function (response) {
           if (!response.ok) throw new Error("Request failed");
+          return response.json();
+        })
+        .then(function (result) {
+          if (!result || result.status !== "ok") throw new Error("Not accepted");
           form.reset();
           setStatus("Message sent. I will reply soon.");
         })

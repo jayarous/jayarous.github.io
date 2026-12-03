@@ -233,6 +233,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .contact-form .btn { justify-self: start; }
 .form-status { min-height: 1.6em; font-size: var(--step--1); font-weight: 500; color: var(--pine-deep); }
 .form-status.is-error { color: #b3261e; }
+/* Spam trap: kept out of sight for people, but still present for bots to fill in. */
+.field-trap { position: absolute; left: -10000px; top: auto; width: 1px; height: 1px; overflow: hidden; }
 
 /* footer */
 .site-footer { background: var(--ink); color: #c3d0d3; border-top: 1px solid rgba(255, 255, 255, .14); font-size: var(--step--1); }

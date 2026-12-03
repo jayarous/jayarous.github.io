@@ -290,14 +290,14 @@
           </ul>
         </div>
 
-        <form class="contact-form" id="contact-form" data-endpoint="" novalidate>
+        <form class="contact-form" id="contact-form" data-endpoint="https://script.google.com/macros/s/AKfycbyafTeinfzbxXGPPvD6HcnTO5Xm6mGdeLJ8oCMzpFhB7t2ZWd6Ss6zv_IIWTAEgpReC/exec" novalidate>
           <div class="field">
             <label for="f-name">Your name</label>
-            <input id="f-name" name="name" type="text" autocomplete="name" required>
+            <input id="f-name" name="name" type="text" autocomplete="name" maxlength="120" required>
           </div>
           <div class="field">
             <label for="f-contact">Email or phone</label>
-            <input id="f-contact" name="contact" type="text" autocomplete="email" required>
+            <input id="f-contact" name="contact" type="text" autocomplete="email" maxlength="200" required>
           </div>
           <div class="field">
             <label for="f-kind">What do you need?</label>
@@ -310,7 +310,11 @@
           </div>
           <div class="field">
             <label for="f-message">Tell me about it</label>
-            <textarea id="f-message" name="message" rows="5" required></textarea>
+            <textarea id="f-message" name="message" rows="5" maxlength="4000" required></textarea>
+          </div>
+          <div class="field-trap" aria-hidden="true">
+            <label for="f-website">Leave this field empty</label>
+            <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off">
           </div>
           <button class="btn btn-primary" type="submit">Send message</button>
           <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
