@@ -1,0 +1,141 @@
+<p>
+  Game Mode Pro ("the app") is developed and maintained by an individual developer
+  ("we", "us"). This policy explains what data the app accesses, how it is used,
+  and your choices. Game Mode Pro does not require you to create an account.
+</p>
+
+<h2>Summary</h2>
+<ul>
+  <li>All app usage, session, and settings data is stored <strong>only on your device</strong> and is never uploaded to us. The one exception is the optional <strong>AI explanations</strong> feature (see below), which is <strong>off by default</strong> and sends data only when you turn it on and tap a button.</li>
+  <li>We do not use analytics or advertising SDKs, and we never sell your data. We, the developer, never receive your data.</li>
+  <li>Subscription payments are handled entirely by Google Play Billing. We never see or store your payment details.</li>
+  <li>Sharing is always your choice: session reports, stats images and the app invite link leave your device only when you tap Share and pick an app in the Android share sheet. We never choose recipients, read your contacts, or send messages for you.</li>
+  <li>Network access is used to measure your connection latency and, only if you turn on AI explanations, to send a short session summary, or a game's name and a rough phone class for "Research this game", to the AI provider you choose, using your own API key. No data is ever sent to us.</li>
+</ul>
+
+<h2>Information we access and why</h2>
+<div class="policy-table-wrap">
+<table class="policy-table">
+  <thead>
+    <tr><th scope="col">Permission / data</th><th scope="col">Purpose</th><th scope="col">Leaves your device?</th></tr>
+  </thead>
+  <tbody>
+  <tr>
+    <td>Usage access (<code>PACKAGE_USAGE_STATS</code>)</td>
+    <td>Detects which app is currently in the foreground so Game Mode Pro can automatically start a session when you launch a game in your library.</td>
+    <td>No</td>
+  </tr>
+  <tr>
+    <td>Display over other apps (<code>SYSTEM_ALERT_WINDOW</code>)</td>
+    <td>Shows the optional floating performance HUD while you play.</td>
+    <td>No</td>
+  </tr>
+  <tr>
+    <td>Modify system settings (<code>WRITE_SETTINGS</code>) / secure settings (<code>WRITE_SECURE_SETTINGS</code>)</td>
+    <td>Applies performance and display tweaks you choose (e.g. refresh rate). <code>WRITE_SECURE_SETTINGS</code> only takes effect if you've separately granted it at the ADB/Shizuku level. The app works fully without it.</td>
+    <td>No</td>
+  </tr>
+  <tr>
+    <td>Do Not Disturb access (<code>ACCESS_NOTIFICATION_POLICY</code>)</td>
+    <td>Lets Game Mode Pro silence notifications during a gaming session, at your request.</td>
+    <td>No</td>
+  </tr>
+  <tr>
+    <td>Notifications (<code>POST_NOTIFICATIONS</code>)</td>
+    <td>Shows the ongoing foreground-service notification required while a session or the HUD overlay is active.</td>
+    <td>No</td>
+  </tr>
+  <tr>
+    <td>Screen capture (<code>MediaProjection</code>)</td>
+    <td>Only if you explicitly trigger the in-app screenshot/screen-recording tool. Each capture requires your one-time confirmation via the system's own screen-capture dialog.</td>
+    <td>No. Saved to your device only.</td>
+  </tr>
+  <tr>
+    <td>Network state / internet (<code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code>)</td>
+    <td>Measures round-trip latency to a public DNS resolver (Wi-Fi only) to show a live ping figure in the HUD. This is a connection-timing check only. No personal or app data is transmitted.</td>
+    <td>No app data is sent; only a network handshake for timing</td>
+  </tr>
+  <tr>
+    <td>Network, for AI explanations (<code>INTERNET</code>)</td>
+    <td>Only if you switch on AI explanations in Tools, save an API key (or an LM Studio address) and tap "Explain with AI" (sends a short summary of that session) or confirm "Research this game" (sends the game's name and a rough phone class) to the provider you selected. See "Optional AI explanations" below.</td>
+    <td>Only to the provider you choose, and only on your tap. Never to us.</td>
+  </tr>
+  <tr>
+    <td>Game library, session history, settings</td>
+    <td>Stored in a local on-device database so your session stats and preferences persist between launches.</td>
+    <td>No</td>
+  </tr>
+  </tbody>
+</table>
+</div>
+
+<h2>Subscriptions and payments</h2>
+<p>
+  Game Mode Pro offers optional Basic and Pro subscriptions, including a free trial,
+  billed and processed entirely through Google Play Billing. We never receive or
+  store your payment card details. That information is handled by Google under its
+  own <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Privacy Policy</a>.
+  Google shares with us only the entitlement status needed to unlock Pro features
+  (e.g. whether your subscription is currently active).
+</p>
+
+<h2>Optional AI explanations</h2>
+<p>
+  Game Mode Pro can ask an AI model to explain a session report or your tips in plain
+  language, and to suggest graphics settings for one of your games. This feature is
+  <strong>off by default</strong> and is a Pro feature. Nothing is
+  sent until you (1) switch it on in Tools &rarr; AI explanations, (2) choose a provider and save
+  your own API key, or the address of an LM Studio server, and (3) tap "Explain with AI" or
+  "Research this game". "Research this game" always shows you exactly what will be sent and
+  waits for you to confirm.
+</p>
+<ul>
+  <li><strong>What is sent for an explanation:</strong> a short summary of the session you chose: averages and peaks for estimated FPS, battery temperature, ping, battery drain and RAM use; time spent in the red zone; Wi-Fi signal and drop counts; the power profile; how many alerts fired; and the text of the app's own tips. For the tips summary, only the text of the tips is sent. The game's name is not included.</li>
+  <li><strong>What is sent for "Research this game" (GFX Guide):</strong> the name of the game you chose (as it appears in your Game Mode Pro library), a rough class for your phone (entry-level, mid-range or high-end), your approximate memory (for example "about 8 GB") and your screen's highest refresh rate. You see these exact lines in a confirmation dialog before anything is sent.</li>
+  <li><strong>What is never sent:</strong> a game's package name, your device model or chipset name, your Wi-Fi network name, your account or contacts, the list of other apps on your phone, or the raw second-by-second measurements.</li>
+  <li><strong>Who receives it:</strong> only the provider you selected: Google (Gemini), OpenAI, Anthropic (Claude), or an LM Studio server that you run yourself. That provider handles the request under its own terms and privacy policy, which we do not control. We never see the request or the answer.</li>
+  <li><strong>LM Studio:</strong> the summary goes to the address you enter, normally a computer on your own network. The app refuses to send over unencrypted <code>http://</code> to anything other than your own network (private addresses, <code>.local</code> names or <code>localhost</code>); other servers must use <code>https://</code>.</li>
+  <li><strong>Your API key:</strong> it is stored encrypted on your device using the Android Keystore, is excluded from device backups, and is sent only to the provider it belongs to, as the credential for your request. It is never sent to us.</li>
+  <li><strong>Accuracy:</strong> answers are generated by an AI model and can be wrong. They are labelled as AI-generated and sit beside the app's own rule-based summary, which does not use AI.</li>
+</ul>
+<p>
+  To stop, turn the switch off or choose "Remove key" in Tools &rarr; AI explanations. The
+  "Test connection" button sends only a fixed one-word message and no session or game data.
+</p>
+
+<h2>Data sharing</h2>
+<p>
+  We do not sell or rent your personal data, and we do not receive it. The app
+  contains no advertising or third-party analytics SDKs. The external parties
+  involved are Google Play, for distribution and subscription billing, and, only
+  if you switch on AI explanations, the AI provider you choose (see "Optional AI
+  explanations" above).
+</p>
+
+<h2>Data retention and deletion</h2>
+<p>
+  Since all app data is stored locally on your device, you can delete it at any
+  time by clearing the app's storage or uninstalling Game Mode Pro. No copy is
+  retained by us afterward. Your saved AI API keys are part of that storage; you can
+  also remove them at any time under Tools &rarr; AI explanations. Summaries you chose to
+  send to an AI provider are kept or deleted under that provider's own policy, and we cannot
+  delete them for you.
+</p>
+
+<h2>Children's privacy</h2>
+<p>
+  Game Mode Pro is not directed at children under 13, and we do not knowingly
+  collect personal data from children.
+</p>
+
+<h2>Changes to this policy</h2>
+<p>
+  If this policy changes, the updated version will be posted at this same URL
+  with a revised "Last updated" date.
+</p>
+
+<h2>Contact</h2>
+<p>
+  Questions about this policy or your data can be sent to
+  <a href="mailto:jayarous@gmail.com">jayarous@gmail.com</a>.
+</p>

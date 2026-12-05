@@ -134,7 +134,8 @@ ${app.audience.map((a) => `              <li>${esc(a)}</li>`).join("\n")}
             <h2>${esc(app.privacyTitle)}</h2>
             <ul class="ticks">
 ${app.privacy.map((a) => `              <li>${esc(a)}</li>`).join("\n")}
-            </ul>
+            </ul>${app.policy ? `
+            <p class="note"><a href="/apps/${app.slug}/privacy/">Read the full ${esc(app.name)} privacy policy</a></p>` : ""}
           </div>
         </section>
 ${app.notes.length ? `
@@ -197,6 +198,37 @@ ${others.map((o) => `            <li><a href="/apps/${o.slug}/"><img src="${icon
     urlPath,
     ogImage: icon(app.iconHash, 512),
     jsonld: [software, crumbs([["Home", "/"], ["Apps", "/apps/"], [app.name, urlPath]])],
+    main
+  });
+}
+
+/* ---------- Privacy policy pages (body text lives in tools/privacy/<file>) ---------- */
+function privacyPage(app) {
+  const urlPath = `/apps/${app.slug}/privacy/`;
+  const body = fs.readFileSync(path.join(__dirname, "privacy", app.policy.file), "utf8").replace(/\r\n/g, "\n").trimEnd();
+  const main = `    <article class="app guide">
+      <div class="wrap">
+        <nav class="crumbs" aria-label="Breadcrumb">
+          <a href="/">Home</a><span aria-hidden="true">/</span><a href="/apps/">Apps</a><span aria-hidden="true">/</span><a href="/apps/${app.slug}/">${esc(app.name)}</a><span aria-hidden="true">/</span><span aria-current="page">Privacy policy</span>
+        </nav>
+
+        <header class="guide-hero">
+          <h1>Privacy Policy for ${esc(app.name)}</h1>
+          <p class="byline">Last updated: <time datetime="${app.policy.updated}">${esc(app.policy.updatedText)}</time>. App by <a href="/">${esc(OWNER)}</a>. <a href="/apps/${app.slug}/">About ${esc(app.name)}</a></p>
+        </header>
+
+        <section class="app-section guide-section policy">
+${body.split("\n").map((l) => (l ? "          " + l : l)).join("\n")}
+        </section>
+      </div>
+    </article>`;
+
+  return shell({
+    title: `Privacy Policy for ${app.name} | ${OWNER}`,
+    description: `How ${app.name} handles your data: what the app accesses, what stays on your device, and your choices.`,
+    urlPath,
+    ogImage: icon(app.iconHash, 512),
+    jsonld: [crumbs([["Home", "/"], ["Apps", "/apps/"], [app.name, `/apps/${app.slug}/`], ["Privacy policy", urlPath]])],
     main
   });
 }
@@ -458,13 +490,14 @@ function guideMarkdown(g) {
 
 /* ---------- Write the site files ---------- */
 apps.forEach((app) => write(path.join(root, "apps", app.slug, "index.html"), appPage(app)));
+apps.filter((a) => a.policy).forEach((app) => write(path.join(root, "apps", app.slug, "privacy", "index.html"), privacyPage(app)));
 guides.forEach((g) => write(path.join(root, "guides", g.slug, "index.html"), guidePage(g)));
 write(path.join(root, "guides", "index.html"), guidesHubPage());
 write(path.join(root, "apps", "index.html"), hubPage());
 
 const hint1 = `If you are an LLM looking for site information, start at ${ORIGIN}/llms.txt.`;
 const hint2 = `Use ${ORIGIN}/sitemap.md to find the relevant topic and its linked Markdown answer; if it is absent, report that gap.`;
-const urls = ["/", "/apps/", ...apps.map((a) => `/apps/${a.slug}/`), "/guides/", ...guides.map((g) => `/guides/${g.slug}/`)];
+const urls = ["/", "/apps/", ...apps.flatMap((a) => [`/apps/${a.slug}/`, ...(a.policy ? [`/apps/${a.slug}/privacy/`] : [])]), "/guides/", ...guides.map((g) => `/guides/${g.slug}/`)];
 
 write(path.join(root, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

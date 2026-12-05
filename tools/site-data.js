@@ -213,6 +213,7 @@ const apps = [
         ]
       }
     ],
+    policy: { file: "game-mode-pro.html", updated: "2026-12-05", updatedText: "December 5, 2026" },
     privacyTitle: "How Game Mode Pro handles your data",
     privacy: [
       "Your session and settings data stays on your device.",
