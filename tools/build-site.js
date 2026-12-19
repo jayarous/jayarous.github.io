@@ -11,6 +11,10 @@ const root = path.resolve(__dirname, "..");
 const work = path.join(root, ".seo-work", "markdown");
 const PERSON_ID = ORIGIN + "/#person";
 const LINKEDIN = "https://www.linkedin.com/in/jayarous/";
+// Play install referrer, only for apps that opt in with trackInstalls (shows in Play Console acquisition reports).
+const playTagged = (app, source) => app.trackInstalls
+  ? play(app.pkg) + "&referrer=" + encodeURIComponent("utm_source=jayarous_site&utm_medium=web&utm_campaign=" + source)
+  : play(app.pkg);
 const PLAY_DEV = "https://play.google.com/store/apps/developer?id=Jayarous";
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -100,7 +104,7 @@ function appPage(app) {
             <h1>${esc(app.h1)}</h1>
             <p class="lede">${esc(app.lead)}</p>
             <div class="actions">
-              <a class="btn btn-primary" href="${play(app.pkg)}" target="_blank" rel="noopener">Get ${esc(app.name)} on Google Play</a>
+              <a class="btn btn-primary" href="${esc(playTagged(app, "app_page_top"))}" target="_blank" rel="noopener">Get ${esc(app.name)} on Google Play</a>
             </div>
           </div>
         </header>
@@ -156,7 +160,7 @@ ${(() => {
 ${gs.map((g) => `            <li><a href="/guides/${g.slug}/">${esc(g.linkText)}</a></li>`).join("\n")}
           </ul>` : "";
   })()}
-          <p class="source-note">These details come from the ${esc(app.name)} listing on Google Play, checked on ${CHECKED_TEXT}. The listing has the current version, screenshots and reviews.</p>
+          <p class="source-note">These details come from the ${esc(app.name)} listing on Google Play, ${app.sourceNote ? esc(app.sourceNote) : `checked on ${CHECKED_TEXT}`}. The listing has the current version, screenshots and reviews.</p>
         </section>
 
         <section class="app-cta">
@@ -164,7 +168,7 @@ ${gs.map((g) => `            <li><a href="/guides/${g.slug}/">${esc(g.linkText)}
             <h2>Get ${esc(app.name)}</h2>
             <p>${esc(app.name)} is available for Android on Google Play.</p>
           </div>
-          <a class="btn btn-primary" href="${play(app.pkg)}" target="_blank" rel="noopener">Open ${esc(app.name)} on Google Play</a>
+          <a class="btn btn-primary" href="${esc(playTagged(app, "app_page_bottom"))}" target="_blank" rel="noopener">Open ${esc(app.name)} on Google Play</a>
         </section>
 
         <section class="app-section">
@@ -379,7 +383,7 @@ ${(s.after || []).map((p) => `          <p>${esc(p)}</p>`).join("\n")}
             <h2>Get ${esc(app.name)}</h2>
             <p>${esc(app.cardSummary)}</p>
           </div>
-          <a class="btn btn-primary" href="${play(app.pkg)}" target="_blank" rel="noopener">Open ${esc(app.name)} on Google Play</a>
+          <a class="btn btn-primary" href="${esc(playTagged(app, "guide_" + g.slug))}" target="_blank" rel="noopener">Open ${esc(app.name)} on Google Play</a>
         </section>
 
         <section class="app-section">
