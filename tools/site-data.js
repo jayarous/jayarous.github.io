@@ -293,6 +293,7 @@ const apps = [
         ]
       }
     ],
+    policy: { file: "airgrid.html", updated: "2026-12-24", updatedText: "December 24, 2026" },
     terms: { file: "airgrid.html", updated: "2026-12-24", updatedText: "December 24, 2026" },
     privacyTitle: "How AirGrid handles your messages",
     privacy: [
