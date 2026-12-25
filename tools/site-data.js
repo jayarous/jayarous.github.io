@@ -149,6 +149,7 @@ const apps = [
         ]
       }
     ],
+    terms: { file: "billgen.html", updated: "2026-12-25", updatedText: "December 25, 2026" },
     privacyTitle: "How BillGen handles your data",
     privacy: [
       "BillGen works offline, and your data is stored on your phone.",
