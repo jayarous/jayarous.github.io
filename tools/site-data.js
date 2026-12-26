@@ -149,6 +149,7 @@ const apps = [
         ]
       }
     ],
+    policy: { file: "billgen.html", updated: "2026-12-26", updatedText: "December 26, 2026" },
     terms: { file: "billgen.html", updated: "2026-12-25", updatedText: "December 25, 2026" },
     privacyTitle: "How BillGen handles your data",
     privacy: [
