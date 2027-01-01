@@ -1,12 +1,15 @@
 /*
   Content for the app pages. Every statement here comes from the app's own
-  Google Play listing (checked 17 November 2026). Edit the text here, then run:
+  Google Play listing (checked on CHECKED below), its release notes or its code.
+  Edit the text here, then run:
       node tools/build-site.js
+  When an app page's text changes, set that app's pageUpdated to today. For a
+  guide, add or update its modified date. sitemap.xml takes its dates from these.
 */
 const ORIGIN = "https://jayarous.github.io";
 const OWNER = "Jayarous Antony KS";
-const CHECKED = "2026-11-17";
-const CHECKED_TEXT = "17 November 2026";
+const CHECKED = "2027-01-01";
+const CHECKED_TEXT = "1 January 2027";
 
 const icon = (hash, size) => `https://play-lh.googleusercontent.com/${hash}=s${size || 256}`;
 const play = (id) => `https://play.google.com/store/apps/details?id=${id}`;
@@ -26,6 +29,7 @@ const apps = [
     schemaCategory: "HealthApplication",
     price: "Free for one profile, three medicines and eight reminders a day. Sebry Plus is a subscription that removes those limits and adds family profiles, backup, reports and the health record tools.",
     updated: "2 May 2026",
+    pageUpdated: "2026-11-17",
     languages: "English, with Malayalam for the main screens",
     audienceTitle: "Who Sebry is for",
     audience: [
@@ -103,8 +107,10 @@ const apps = [
     lead: "BillGen is an Android app for creating professional invoices on your phone, sharing them as PDF and keeping track of who has paid. It has tax-ready invoice formats for the UAE, Saudi Arabia, Oman and India, and it works offline.",
     storeCategory: "Business",
     schemaCategory: "BusinessApplication",
-    price: "Free for one company and up to 3 new invoices a day. Pro is a subscription that removes the limit.",
-    updated: "15 November 2026",
+    price: "Free for one company and up to 3 new invoices a day. Pro is a subscription.",
+    sourceNote: "checked against version 0.9.7 of the app on 1 January 2027",
+    updated: "26 December 2026",
+    pageUpdated: "2027-01-01",
     audienceTitle: "Who BillGen is for",
     audience: [
       "Small businesses that invoice from a phone",
@@ -117,9 +123,10 @@ const apps = [
         title: "Create invoices quickly",
         items: [
           ["From order to invoice", "Build an order from your product list and turn it into an invoice."],
-          ["Reusable customers and products", "Add customers and products once and reuse them every time."],
+          ["Reusable customers and products", "Add customers and products once and reuse them every time. You can import your product list from a CSV file."],
+          ["Duplicate an invoice", "Copy an earlier invoice when you bill the same customer again."],
           ["Discounts, taxes and credit notes", "Apply discounts, use multiple tax rates and issue credit notes."],
-          ["PDF sharing and printing", "Share or print invoices as PDF."]
+          ["PDF sharing and printing", "Share or print invoices as PDF, or send them by WhatsApp or email."]
         ]
       },
       {
@@ -127,8 +134,9 @@ const apps = [
         items: [
           ["Country formats", "Invoice formats for the UAE, Saudi Arabia, Oman and India, plus a general VAT format."],
           ["Document types", "Tax invoice, simplified invoice, bill of supply and credit note layouts."],
-          ["Saudi Arabia QR code", "Saudi invoices carry the required QR code."],
+          ["Saudi Arabia QR code", "Simplified tax invoices carry the QR code for ZATCA's generation phase (phase 1). The integration phase (phase 2) is not supported."],
           ["India UPI scan-to-pay", "Unpaid invoices in India show a UPI scan-to-pay QR code."],
+          ["Checks before you issue", "With country rules selected, BillGen checks an invoice for what that country requires before you issue it."],
           ["Tax report export", "Export a tax report as CSV to help prepare your VAT or GST return."]
         ]
       },
@@ -137,15 +145,27 @@ const apps = [
         items: [
           ["Dashboard", "This month's sales, collection rate, average invoice and overdue amount."],
           ["Charts", "Billed against paid by month, unpaid balances by age, invoice status and top customers."],
-          ["Payments", "Record full or part payments and see what is still owed."]
+          ["Payments", "Record full or part payments by cash, bank transfer, card or UPI, and see what is overdue and what customers still owe."],
+          ["Expenses", "Log expenses and supplier bills, with VAT."]
         ]
       },
       {
-        title: "Save time",
+        title: "Layout, export and AI",
         items: [
+          ["Your layout", "Choose which columns appear on the invoice."],
+          ["CSV export", "Export invoices and customers to CSV."],
+          ["Optional AI assistant", "Drafts payment reminders with your own AI key. It is off until you set it up."]
+        ]
+      },
+      {
+        title: "With Pro",
+        items: [
+          ["No limits", "More than one company and more than 3 new invoices a day."],
           ["Recurring invoices", "Set up recurring invoices for regular clients."],
-          ["Your layout and branding", "Choose which columns appear on the invoice and add your own branding and logo."],
-          ["CSV export", "Export invoices and customers to CSV."]
+          ["Payment follow-ups", "Follow up on unpaid invoices by call, WhatsApp or email."],
+          ["Backup and restore", "Back up your data and restore it on another phone. Automatic backup can save a copy to a folder you choose every day or week."],
+          ["Expense insights", "See money in against money out, bills to pay and net VAT."],
+          ["Your own logo", "Add your company logo to invoices."]
         ]
       }
     ],
@@ -154,17 +174,18 @@ const apps = [
     privacyTitle: "How BillGen handles your data",
     privacy: [
       "BillGen works offline, and your data is stored on your phone.",
-      "You can back up and restore your data.",
+      "With Pro you can back up and restore your data. Backup files are not encrypted, so keep them somewhere only you can reach.",
       "You can protect the app with a fingerprint or screen lock."
     ],
     notes: [],
     faq: [
       ["Which countries' invoice formats does BillGen support?", "The UAE, Saudi Arabia, Oman and India, plus a general VAT format. Layouts include tax invoice, simplified invoice, bill of supply and credit note."],
-      ["Does BillGen work offline?", "Yes. BillGen works offline and stores your data on your phone. You can back it up and restore it."],
-      ["Is BillGen free?", "The free plan covers one company and up to 3 new invoices a day. Pro is a subscription that removes the limit and adds features such as recurring invoices, payment follow-ups and your own logo."],
-      ["Can BillGen share invoices as PDF?", "Yes. Invoices can be shared or printed as PDF."],
-      ["Does BillGen add the QR code needed on Saudi invoices?", "Yes. Saudi invoices made in BillGen carry the required QR code. For India, unpaid invoices show a UPI scan-to-pay QR code."],
-      ["Can BillGen help with a VAT or GST return?", "BillGen can export a tax report as CSV to help you prepare your VAT or GST return."]
+      ["Does BillGen work offline?", "Yes. BillGen works offline and stores your data on your phone. Backup and restore are part of Pro."],
+      ["Is BillGen free?", "The free plan covers one company and up to 3 new invoices a day. Pro is a weekly, monthly or yearly subscription that removes those limits and adds recurring invoices, payment follow-ups, backup and restore, expense insights and your own logo."],
+      ["Can BillGen share invoices as PDF?", "Yes. Invoices can be shared or printed as PDF, or sent by WhatsApp or email."],
+      ["Does BillGen add the QR code needed on Saudi invoices?", "For phase 1, yes. Simplified tax invoices made in BillGen carry the QR code for ZATCA's generation phase. BillGen does not support the integration phase (phase 2), which needs an approved solution connected to ZATCA."],
+      ["Can BillGen help with a VAT or GST return?", "BillGen can export a tax report as CSV to help you prepare your VAT or GST return. It keeps records and is not tax advice, so check the figures with your accountant before filing."],
+      ["Which Android versions does BillGen work on?", "Android 7 and later."]
     ]
   },
   {
@@ -178,11 +199,12 @@ const apps = [
     metaDescription: "Game Mode Pro is a gaming HUD for Android: floating estimated FPS, ping and temperature, session reports you can compare, Game Mode and test tools. No ads.",
     lead: "Game Mode Pro is a game mode and gaming HUD for Android. A small floating overlay shows estimated FPS and warns you when the phone runs hot or the battery runs low. Session reports let you play twice with one setting changed and compare the two runs, and Game Mode keeps notifications and accidental touches out of the way.",
     trackInstalls: true,
-    sourceNote: "checked against the app's release notes on 19 December 2026",
+    sourceNote: "checked against version 2.11.0 of the app on 1 January 2027",
     storeCategory: "Tools",
     schemaCategory: "UtilitiesApplication",
     price: "Free to install. Pro is a subscription with weekly, monthly and yearly plans that adds the full HUD, auto-detect and unlimited session history.",
-    updated: "14 November 2026",
+    updated: "31 December 2026",
+    pageUpdated: "2027-01-01",
     audienceTitle: "Who Game Mode Pro is for",
     audience: [
       "Players who want to see how their phone is coping while they play",
@@ -207,7 +229,7 @@ const apps = [
         items: [
           ["Game library and widget", "Game Mode Pro finds the games on your phone. Start one from the app, a home screen shortcut or the widget."],
           ["Session reports", "Each session gets a plain-English summary and a list of alerts. The free plan keeps your last 5 sessions for 3 days."],
-          ["Compare sessions", "Open a session report, choose Compare with, and put two sessions of the same game side by side: average FPS, the lowest 1%, time in the red, peak temperature, battery per hour and average ping. It warns you when the comparison may be unfair, for example one run started hotter or was charging, and it says when the difference is too small to matter. It never promises a speed-up. You can label each run, such as Graphics: Smooth."],
+          ["Compare sessions", "Open a session report, choose Compare with, and put two sessions of the same game side by side: average FPS, the lowest 1%, time in the red, peak temperature, battery per hour and average ping. It warns you when the comparison may be unfair, for example one run started hotter or was charging, and it says when the difference is too small to matter. It never promises a speed-up. You can label each run, such as Graphics: Smooth, and share the comparison as an image."],
           ["Test Kit", "A touch test that lights up as you drag and can show any spot that never registered, a display test with your supported refresh rates and a full-screen colour check for dead or stuck pixels, and a controller test with a stick-drift check. Free."],
           ["GFX Guide", "Sorts your phone into entry-level, mid-range or high-end and suggests graphics, frame rate and shadow settings to try in each game's own menu. It is worked out on your phone with no network. It does not change any game setting."],
           ["Network check", "Test your connection before you play."]
@@ -257,8 +279,10 @@ const apps = [
     lead: "AirGrid is an offline-first chat app for Android. Nearby phones exchange messages directly over Bluetooth and Wi-Fi Direct, using Google Nearby Connections, without internet, mobile data, routers or a central messaging server.",
     storeCategory: "Communication",
     schemaCategory: "CommunicationApplication",
-    price: "Free to install.",
-    updated: "25 October 2026",
+    price: "Free to install and chat. AirGrid Plus is an optional prepaid plan.",
+    sourceNote: "checked against version 1.0.18 of the app on 1 January 2027",
+    updated: "27 December 2026",
+    pageUpdated: "2027-01-01",
     audienceTitle: "When AirGrid is useful",
     audience: [
       "Events and community gatherings",
@@ -274,16 +298,16 @@ const apps = [
           ["Offline nearby messaging", "Chat with nearby Android devices without internet access or mobile data."],
           ["Local mesh", "Messages can move between connected nearby devices over a local peer-to-peer mesh."],
           ["Public nearby chat", "Send messages to the people around you who are connected to the same local mesh."],
-          ["Private chat", "Message selected nearby contacts directly when they are available in the mesh."],
+          ["Private chat", "Message selected nearby contacts directly."],
+          ["Messages that wait", "If a contact is out of range, a private message waits on your phone for up to 24 hours and is sent when they are back in the mesh. It shows as waiting or not delivered."],
           ["Encrypted private messages", "AirGrid supports opportunistic encryption for private messages once devices have exchanged the required public keys."]
         ]
       },
       {
         title: "Voice, media and location",
         items: [
-          ["Voice notes and media sharing", "Send voice notes, photos and files to nearby peers when the local connection supports the transfer."],
-          ["Walkie-talkie audio", "Send short public walkie clips to the local mesh, or start an invited private walkie session with one person."],
-          ["Rider Mode", "A trusted one-to-one live audio session with mute controls and a voice-activated microphone, for close-range coordination."],
+          ["Voice notes and photos", "Send voice notes and photos to nearby peers when the local connection supports the transfer."],
+          ["Walkie-talkie audio", "Send short public walkie clips to everyone on the local mesh."],
           ["Optional location sharing", "Share your location with connected peers only when you choose to."]
         ]
       },
@@ -292,6 +316,15 @@ const apps = [
         items: [
           ["Known and trusted contacts", "AirGrid can remember contacts discovered through the mesh. Mark trusted contacts to use private walkie and Rider Mode with them."],
           ["Local message history", "Messages are stored on your device, so you can read recent conversations locally."]
+        ]
+      },
+      {
+        title: "With AirGrid Plus",
+        items: [
+          ["Private walkie sessions", "Start an invited walkie session with one person. The person you invite can accept and talk back without Plus."],
+          ["Rider Mode", "Start a trusted one-to-one live audio session with mute controls and a voice-activated microphone, for close-range coordination. The other rider can join without Plus."],
+          ["File sharing", "Send files to nearby peers when the local connection supports the transfer. Photos and voice notes are free."],
+          ["History export", "Export your local message history."]
         ]
       }
     ],
@@ -309,11 +342,13 @@ const apps = [
     ],
     faq: [
       ["Does AirGrid need internet or mobile data?", "No. AirGrid sends messages directly between nearby Android devices over Bluetooth and Wi-Fi Direct, without internet, mobile data or a router."],
+      ["Is AirGrid free?", "It is free to install, and chatting, photos, voice notes and public walkie clips are free. AirGrid Plus is a prepaid plan for a week, a month or a year that lets you start private walkie sessions and Rider Mode, send files and export your history. It does not renew by itself."],
+      ["What happens if my contact is out of range?", "A private message waits on your phone for up to 24 hours and is sent if the contact comes back into the mesh in that time. It shows as waiting or not delivered."],
       ["How far apart can AirGrid users be?", "It depends. Mesh performance varies with device hardware, Android version, distance, radio conditions and how many peers are nearby. Messages can also hop between connected devices in the local mesh."],
       ["Are AirGrid messages encrypted?", "Private messages use opportunistic encryption once the two devices have exchanged the required public keys."],
       ["What does AirGrid need to work?", "An Android device with Google Play Services, plus nearby-device permissions such as Bluetooth, Wi-Fi, notifications, microphone and location-related permissions."],
       ["Where are AirGrid messages stored?", "On your device. AirGrid does not operate a central messaging server for normal mesh messaging."],
-      ["Can I send photos and voice notes with AirGrid?", "Yes. You can send voice notes, photos and files to nearby peers when the local mesh connection supports the transfer."]
+      ["Can I send photos and voice notes with AirGrid?", "Yes, both are free. They go to nearby peers when the local mesh connection supports the transfer. Sending other files needs AirGrid Plus."]
     ]
   }
 ];

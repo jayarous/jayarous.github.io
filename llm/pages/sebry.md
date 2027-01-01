@@ -111,4 +111,4 @@ Guide: Medicine reminders not ringing: what to check: https://jayarous.github.io
 
 Guide: How to track medicine stock and know when to refill: https://jayarous.github.io/guides/track-medicine-stock-refill-android/
 
-Source: the Sebry listing on Google Play (https://play.google.com/store/apps/details?id=com.sebry.app), checked on 17 November 2026.
+Source: the Sebry listing on Google Play (https://play.google.com/store/apps/details?id=com.sebry.app), checked on 1 January 2027.

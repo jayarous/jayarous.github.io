@@ -511,13 +511,27 @@ const hint1 = `If you are an LLM looking for site information, start at ${ORIGIN
 const hint2 = `Use ${ORIGIN}/sitemap.md to find the relevant topic and its linked Markdown answer; if it is absent, report that gap.`;
 const urls = ["/", "/apps/", ...apps.flatMap((a) => [`/apps/${a.slug}/`, ...(a.policy ? [`/apps/${a.slug}/privacy/`] : []), ...(a.terms ? [`/apps/${a.slug}/terms/`] : [])]), "/terms/", "/guides/", ...guides.map((g) => `/guides/${g.slug}/`)];
 
-// terms/index.html is written by hand, so its date is kept here.
-const lastmod = { "/terms/": "2026-12-24", ...Object.fromEntries(apps.filter((a) => a.terms).map((a) => [`/apps/${a.slug}/terms/`, a.terms.updated])) };
+// The date each page's own text last changed. index.html and terms/index.html are written by hand, and the
+// two overview pages are built from short summaries, so those dates are kept here.
+const lastmod = {
+  "/": "2026-11-17",
+  "/apps/": "2026-12-19",
+  "/terms/": "2026-12-24",
+  "/guides/": "2026-11-17",
+  ...Object.fromEntries(apps.flatMap((a) => [
+    [`/apps/${a.slug}/`, a.pageUpdated],
+    ...(a.policy ? [[`/apps/${a.slug}/privacy/`, a.policy.updated]] : []),
+    ...(a.terms ? [[`/apps/${a.slug}/terms/`, a.terms.updated]] : [])
+  ])),
+  ...Object.fromEntries(guides.map((g) => [`/guides/${g.slug}/`, g.modified || g.published]))
+};
+const undated = urls.filter((u) => !/^\d{4}-\d{2}-\d{2}$/.test(lastmod[u] || ""));
+if (undated.length) throw new Error("No date for: " + undated.join(", "));
 
 write(path.join(root, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <!-- ${hint1} ${hint2} -->
-${urls.map((u) => `  <url><loc>${ORIGIN}${u}</loc><lastmod>${lastmod[u] || CHECKED}</lastmod></url>`).join("\n")}
+${urls.map((u) => `  <url><loc>${ORIGIN}${u}</loc><lastmod>${lastmod[u]}</lastmod></url>`).join("\n")}
 </urlset>
 `);
 
@@ -529,8 +543,9 @@ Allow: /
 Sitemap: ${ORIGIN}/sitemap.xml
 `);
 
-/* ---------- Markdown sources for llms.txt (private work folder) ---------- */
-const revision = `${CHECKED}-seo-1`;
+/* ---------- Markdown copies for llms.txt: sources in the private work folder, published copies in llm/pages ---------- */
+const dateOf = (p) => lastmod[p.url.slice(ORIGIN.length)];
+const revisionOf = (p) => `${dateOf(p)}-seo-1`;
 const pages = [
   { id: "home", url: `${ORIGIN}/`, title: `${OWNER}: websites, Android apps and custom software`, purpose: "Who Jayarous Antony KS is, what he builds, his work and how to contact him", topic: "services", body: homeMarkdown() },
   { id: "apps", url: `${ORIGIN}/apps/`, title: `Android apps by ${OWNER}`, purpose: "List of the four Android apps with links to each app page and Google Play", topic: "apps", body: hubMarkdown() },
@@ -538,7 +553,14 @@ const pages = [
   { id: "guides", url: `${ORIGIN}/guides/`, title: `Guides by ${OWNER}`, purpose: "List of how-to guides for AirGrid, BillGen, Game Mode Pro and Sebry", topic: "guides", body: guidesHubMarkdown() },
   ...guides.map((g) => ({ id: g.slug, url: `${ORIGIN}/guides/${g.slug}/`, title: g.title, purpose: `Guide: ${g.linkText}`, topic: "guides", body: guideMarkdown(g) }))
 ];
-pages.forEach((p) => write(path.join(work, "source", `${p.id}.md`), p.body));
+pages.forEach((p) => {
+  write(path.join(work, "source", `${p.id}.md`), p.body);
+  write(path.join(root, "llm", "pages", `${p.id}.md`), [
+    `# ${p.title}`, `Canonical: [${p.title}](${p.url})`, "Locale: en", `Purpose: ${p.purpose}`,
+    `Content updated: ${dateOf(p)}`, `Source revision: ${revisionOf(p)}`, `Maintenance owner: ${OWNER}`,
+    `[Topic map](${ORIGIN}/llm/topics/${p.topic}.md) · [Complete scoped map](${ORIGIN}/sitemap.md)`, p.body
+  ].join("\n\n"));
+});
 write(path.join(work, "inventory.json"), JSON.stringify({
   schema_version: "1.0.0",
   site_name: OWNER,
@@ -551,7 +573,7 @@ write(path.join(work, "inventory.json"), JSON.stringify({
   index_policy: "independent",
   pages: pages.map((p) => ({
     id: p.id, url: p.url, disposition: "publish", reviewed_public: true, title: p.title, purpose: p.purpose,
-    locale: "en", topic: p.topic, updated_at: CHECKED, source_revision: revision,
+    locale: "en", topic: p.topic, updated_at: dateOf(p), source_revision: revisionOf(p),
     body_ref: `source/${p.id}.md`, md_path: `llm/pages/${p.id}.md`
   }))
 }, null, 2) + "\n");
