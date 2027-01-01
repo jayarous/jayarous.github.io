@@ -6,9 +6,9 @@ Locale: en
 
 Purpose: Guide: A walkie talkie app that works without internet
 
-Content updated: 2026-11-17
+Content updated: 2027-01-01
 
-Source revision: 2026-11-17-seo-1
+Source revision: 2027-01-01-seo-1
 
 Maintenance owner: Jayarous Antony KS
 
@@ -18,13 +18,16 @@ Maintenance owner: Jayarous Antony KS
 
 Many walkie talkie apps send your voice over the internet, so they stop when the signal does. AirGrid sends voice directly between nearby Android phones over Bluetooth and Wi-Fi Direct, so it keeps working with no internet or mobile data.
 
-By Jayarous Antony KS, developer of AirGrid. Published 17 November 2026.
+By Jayarous Antony KS, developer of AirGrid. Published 17 November 2026. Updated 1 January 2027.
 
-## Three ways to talk
+## Four ways to talk
 
-- Walkie clips: send short voice clips to everyone on the local mesh, or start an invited private walkie session with one person.
-- Rider Mode: a live one-to-one audio session with a trusted contact, with mute controls and a voice-activated microphone.
-- Voice notes: record a message and send it in a chat.
+- Walkie clips: send short voice clips to everyone on the local mesh. Free.
+- Voice notes: record a message and send it in a chat. Free.
+- Private walkie: an invited walkie session with one person. Starting one needs AirGrid Plus.
+- Rider Mode: a live one-to-one audio session with a trusted contact, with mute controls and a voice-activated microphone. Starting one needs AirGrid Plus.
+
+AirGrid Plus is a prepaid plan for a week, a month or a year, and it does not renew by itself. Only the person who starts a private walkie or Rider Mode session needs it. The other person can join and talk back for free.
 
 ## Set it up
 
@@ -44,6 +47,10 @@ By Jayarous Antony KS, developer of AirGrid. Published 17 November 2026.
 ### Does AirGrid's walkie talkie need internet?
 
 No. Voice goes directly between nearby phones over Bluetooth and Wi-Fi Direct.
+
+### Is it free?
+
+Walkie clips to everyone nearby, voice notes and chat are free. Starting a private walkie session or Rider Mode needs AirGrid Plus, a prepaid plan. Joining one is free.
 
 ### Can a whole group hear me?
 

@@ -374,7 +374,7 @@ function guidePage(g) {
         <header class="guide-hero">
           <h1>${esc(g.h1)}</h1>
           <p class="lede">${esc(g.lead)}</p>
-          <p class="byline">By <a href="/">${esc(OWNER)}</a>, developer of <a href="/apps/${app.slug}/">${esc(app.name)}</a>. Published ${g.publishedText}.</p>
+          <p class="byline">By <a href="/">${esc(OWNER)}</a>, developer of <a href="/apps/${app.slug}/">${esc(app.name)}</a>. Published ${g.publishedText}.${g.modified ? ` Updated ${g.modifiedText}.` : ""}</p>
         </header>
 
 ${g.sections.map((s) => `        <section class="app-section guide-section">
@@ -416,7 +416,7 @@ ${guides.filter((o) => o.slug !== g.slug && o.appSlug === g.appSlug).map((o) => 
     headline: g.h1,
     description: g.metaDescription,
     datePublished: g.published,
-    dateModified: g.published,
+    dateModified: g.modified || g.published,
     mainEntityOfPage: ORIGIN + urlPath,
     author: { "@type": "Person", "@id": PERSON_ID, name: OWNER, url: ORIGIN + "/" }
   };
@@ -485,7 +485,7 @@ function guidesHubMarkdown() {
 
 function guideMarkdown(g) {
   const app = apps.find((a) => a.slug === g.appSlug);
-  const lines = [`# ${g.h1}`, "", g.lead, "", `By ${OWNER}, developer of ${app.name}. Published ${g.publishedText}.`, ""];
+  const lines = [`# ${g.h1}`, "", g.lead, "", `By ${OWNER}, developer of ${app.name}. Published ${g.publishedText}.${g.modified ? ` Updated ${g.modifiedText}.` : ""}`, ""];
   g.sections.forEach((s) => {
     lines.push(`## ${s.title}`, "");
     (s.paragraphs || []).forEach((p) => lines.push(p, ""));

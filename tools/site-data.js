@@ -519,14 +519,18 @@ const guides = [
     lead: "Many walkie talkie apps send your voice over the internet, so they stop when the signal does. AirGrid sends voice directly between nearby Android phones over Bluetooth and Wi-Fi Direct, so it keeps working with no internet or mobile data.",
     published: "2026-11-17",
     publishedText: "17 November 2026",
+    modified: "2027-01-01",
+    modifiedText: "1 January 2027",
     sections: [
       {
-        title: "Three ways to talk",
+        title: "Four ways to talk",
         bullets: [
-          "Walkie clips: send short voice clips to everyone on the local mesh, or start an invited private walkie session with one person.",
-          "Rider Mode: a live one-to-one audio session with a trusted contact, with mute controls and a voice-activated microphone.",
-          "Voice notes: record a message and send it in a chat."
-        ]
+          "Walkie clips: send short voice clips to everyone on the local mesh. Free.",
+          "Voice notes: record a message and send it in a chat. Free.",
+          "Private walkie: an invited walkie session with one person. Starting one needs AirGrid Plus.",
+          "Rider Mode: a live one-to-one audio session with a trusted contact, with mute controls and a voice-activated microphone. Starting one needs AirGrid Plus."
+        ],
+        after: ["AirGrid Plus is a prepaid plan for a week, a month or a year, and it does not renew by itself. Only the person who starts a private walkie or Rider Mode session needs it. The other person can join and talk back for free."]
       },
       {
         title: "Set it up",
@@ -548,6 +552,7 @@ const guides = [
     ],
     faq: [
       ["Does AirGrid's walkie talkie need internet?", "No. Voice goes directly between nearby phones over Bluetooth and Wi-Fi Direct."],
+      ["Is it free?", "Walkie clips to everyone nearby, voice notes and chat are free. Starting a private walkie session or Rider Mode needs AirGrid Plus, a prepaid plan. Joining one is free."],
       ["Can a whole group hear me?", "Walkie clips can go to everyone on the local mesh. Private walkie sessions and Rider Mode are with one selected person."],
       ["How far does it reach?", "It varies. Performance depends on the phones, the Android version, distance, radio conditions and how many people are nearby."]
     ]
@@ -562,18 +567,21 @@ const guides = [
     lead: "On rides through hills and remote roads the mobile signal comes and goes. AirGrid's Rider Mode gives two Android phones a live audio link over Bluetooth and Wi-Fi Direct, with no internet or mobile data.",
     published: "2026-11-17",
     publishedText: "17 November 2026",
+    modified: "2027-01-01",
+    modifiedText: "1 January 2027",
     sections: [
       {
         title: "What Rider Mode is",
-        paragraphs: ["Rider Mode is a trusted one-to-one live audio session. It has mute controls and a voice-activated microphone, so you do not need to press a button to talk. It is built for close-range coordination between two people."]
+        paragraphs: ["Rider Mode is a trusted one-to-one live audio session. It has mute controls and a voice-activated microphone, so you do not need to press a button to talk. It is built for close-range coordination between two people.", "Starting a session needs AirGrid Plus, a prepaid plan for a week, a month or a year that does not renew by itself. Only one of you needs it: the other rider can join for free."]
       },
       {
         title: "Set it up before the ride",
         steps: [
           "Install AirGrid on both Android phones while you have internet.",
+          "On the phone that will start the session, get AirGrid Plus while you are still online.",
           "Meet up and open AirGrid on both phones so they discover each other.",
           "Mark each other as trusted contacts.",
-          "Start a Rider Mode session.",
+          "Start a Rider Mode session from the phone with Plus.",
           "Test it with your helmet and headset before you set off, because audio setups differ."
         ]
       },
@@ -588,6 +596,7 @@ const guides = [
     ],
     faq: [
       ["Does Rider Mode need internet?", "No. The audio goes directly between the two phones over Bluetooth and Wi-Fi Direct."],
+      ["Is Rider Mode free?", "Joining a session is free. Starting one needs AirGrid Plus, so only one of the two riders has to pay. The price is shown in the app and on Google Play before you buy."],
       ["Can more than two riders join?", "Rider Mode is one-to-one. For a group, short walkie clips can be sent to everyone on the local mesh."],
       ["Will it work with my helmet headset?", "It depends on your phone and headset. Try it before the ride."]
     ]

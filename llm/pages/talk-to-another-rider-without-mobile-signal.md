@@ -6,9 +6,9 @@ Locale: en
 
 Purpose: Guide: How to talk to another rider without mobile signal
 
-Content updated: 2026-11-17
+Content updated: 2027-01-01
 
-Source revision: 2026-11-17-seo-1
+Source revision: 2027-01-01-seo-1
 
 Maintenance owner: Jayarous Antony KS
 
@@ -18,19 +18,22 @@ Maintenance owner: Jayarous Antony KS
 
 On rides through hills and remote roads the mobile signal comes and goes. AirGrid's Rider Mode gives two Android phones a live audio link over Bluetooth and Wi-Fi Direct, with no internet or mobile data.
 
-By Jayarous Antony KS, developer of AirGrid. Published 17 November 2026.
+By Jayarous Antony KS, developer of AirGrid. Published 17 November 2026. Updated 1 January 2027.
 
 ## What Rider Mode is
 
 Rider Mode is a trusted one-to-one live audio session. It has mute controls and a voice-activated microphone, so you do not need to press a button to talk. It is built for close-range coordination between two people.
 
+Starting a session needs AirGrid Plus, a prepaid plan for a week, a month or a year that does not renew by itself. Only one of you needs it: the other rider can join for free.
+
 ## Set it up before the ride
 
 1. Install AirGrid on both Android phones while you have internet.
-2. Meet up and open AirGrid on both phones so they discover each other.
-3. Mark each other as trusted contacts.
-4. Start a Rider Mode session.
-5. Test it with your helmet and headset before you set off, because audio setups differ.
+2. On the phone that will start the session, get AirGrid Plus while you are still online.
+3. Meet up and open AirGrid on both phones so they discover each other.
+4. Mark each other as trusted contacts.
+5. Start a Rider Mode session from the phone with Plus.
+6. Test it with your helmet and headset before you set off, because audio setups differ.
 
 ## Limits and safety
 
@@ -43,6 +46,10 @@ Rider Mode is a trusted one-to-one live audio session. It has mute controls and 
 ### Does Rider Mode need internet?
 
 No. The audio goes directly between the two phones over Bluetooth and Wi-Fi Direct.
+
+### Is Rider Mode free?
+
+Joining a session is free. Starting one needs AirGrid Plus, so only one of the two riders has to pay. The price is shown in the app and on Google Play before you buy.
 
 ### Can more than two riders join?
 
